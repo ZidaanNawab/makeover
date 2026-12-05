@@ -1,10 +1,7 @@
 import {
-  Calendar,
   CheckCircle2,
   Home,
-  MapPin,
   MessageCircle,
-  Sparkles,
   Store,
 } from "lucide-react";
 import { useState } from "react";
@@ -55,10 +52,10 @@ export function LeadFormSection({
       nextErrors.name = "Please enter your name.";
     }
     if (!validateIndianPhone(form.phone)) {
-      nextErrors.phone = "Enter a valid 10-digit mobile / WhatsApp number.";
+      nextErrors.phone = "Enter a valid 10-digit mobile number.";
     }
     if (form.serviceType === "home" && !form.area.trim()) {
-      nextErrors.area = "Please mention your area in Nagpur for home service.";
+      nextErrors.area = "Please enter your area in Nagpur.";
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -75,7 +72,6 @@ export function LeadFormSection({
       serviceType: form.serviceType,
     });
 
-    // Optional Google Sheet / Supabase webhook (non-blocking)
     submitLeadWebhook(payload);
 
     setSubmittedUrl(waUrl);
@@ -98,153 +94,145 @@ export function LeadFormSection({
     });
   };
 
+  const inputClass =
+    "w-full rounded-xl bg-obsidian/90 border border-white/12 focus:border-gold/70 focus:outline-none px-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory/35 transition-colors";
+
   return (
-    <section id="book-now" className="py-10 sm:py-14 relative">
-      <div className="gold-divider mb-10 sm:mb-12" />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+    <section id="book-now" className="py-8 sm:py-12">
+      <div className="gold-divider mb-8 sm:mb-12" />
+      <div className="max-w-2xl mx-auto px-4 sm:px-6">
         <SectionHeader
-          eyebrow="Quick Booking"
-          title="Book Your Makeover or Free Call Back"
-          subtitle="Takes 20 seconds. Your details open directly on Vishakha's WhatsApp for instant confirmation."
+          eyebrow="Appointments"
+          title="Book Your Slot"
+          subtitle="Instant WhatsApp confirmation with Vishakha."
         />
 
         <FadeUp>
-          <div className="rounded-3xl bg-charcoal/95 border border-gold/45 p-5 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+          <div className="rounded-2xl bg-charcoal/80 border border-white/10 p-5 sm:p-7">
             {isSubmitted ? (
-              <div className="text-center py-6 sm:py-8">
-                <div className="w-14 h-14 mx-auto rounded-full bg-magenta/20 border border-magenta flex items-center justify-center mb-4">
+              <div className="text-center py-6">
+                <div className="w-12 h-12 mx-auto rounded-full bg-magenta/15 border border-magenta/50 flex items-center justify-center mb-3">
                   <CheckCircle2
-                    className="w-7 h-7 text-magenta-soft"
+                    className="w-6 h-6 text-magenta-soft"
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-gold-light">
-                  Thank You, {form.name.trim()}!
+                <h3 className="font-serif text-2xl font-medium text-ivory">
+                  Thank you, {form.name.trim()}
                 </h3>
-                <p className="mt-2 text-sm text-ivory/80 max-w-md mx-auto">
-                  Your booking request is ready on WhatsApp. If WhatsApp didn't
-                  open automatically, tap the button below.
+                <p className="mt-1.5 text-xs sm:text-sm text-ivory/65 max-w-sm mx-auto">
+                  Your booking message is ready. Tap below if WhatsApp didn't
+                  open automatically.
                 </p>
 
-                <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-2.5">
                   <a
                     href={submittedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto gold-foil-btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-obsidian"
+                    className="w-full sm:w-auto gold-foil-btn inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-obsidian"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                    Send on WhatsApp
+                    Open WhatsApp
                   </a>
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="w-full sm:w-auto px-5 py-3 rounded-full border border-gold/40 text-xs font-semibold text-ivory/80 hover:text-white cursor-pointer"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-full border border-white/15 text-xs font-medium text-ivory/75 hover:text-white cursor-pointer"
                   >
-                    Submit Another Request
+                    New Request
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                {/* Service Type Toggle: Home Visit vs Visit Studio */}
-                <div>
-                  <span className="block text-xs font-semibold uppercase tracking-wider text-gold-light mb-2">
-                    Preferred Option
-                  </span>
-                  <div className="grid grid-cols-2 gap-2.5 p-1 rounded-2xl bg-obsidian border border-gold/25">
-                    <button
-                      type="button"
-                      onClick={() => handleChange("serviceType", "home")}
-                      className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                        form.serviceType === "home"
-                          ? "bg-magenta text-white shadow-md shadow-magenta/25"
-                          : "text-ivory/75 hover:text-white"
-                      }`}
-                    >
-                      <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      Home Visit
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleChange("serviceType", "studio")}
-                      className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                        form.serviceType === "studio"
-                          ? "bg-magenta text-white shadow-md shadow-magenta/25"
-                          : "text-ivory/75 hover:text-white"
-                      }`}
-                    >
-                      <Store className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      Visit Studio
-                    </button>
-                  </div>
+              <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+                {/* Home Visit vs Studio Segmented Toggle */}
+                <div className="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-obsidian border border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => handleChange("serviceType", "home")}
+                    className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                      form.serviceType === "home"
+                        ? "bg-magenta text-white"
+                        : "text-ivory/65 hover:text-ivory"
+                    }`}
+                  >
+                    <Home className="w-3.5 h-3.5" aria-hidden="true" />
+                    Home Visit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleChange("serviceType", "studio")}
+                    className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                      form.serviceType === "studio"
+                        ? "bg-magenta text-white"
+                        : "text-ivory/65 hover:text-ivory"
+                    }`}
+                  >
+                    <Store className="w-3.5 h-3.5" aria-hidden="true" />
+                    Visit Studio
+                  </button>
                 </div>
 
                 {/* Name + Phone */}
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 gap-3">
                   <div>
-                    <label
-                      htmlFor="lead-name"
-                      className="block text-xs font-medium text-ivory/85 mb-1.5"
-                    >
-                      Your Name *
+                    <label htmlFor="lead-name" className="sr-only">
+                      Your Name
                     </label>
                     <input
                       ref={nameInputRef}
                       id="lead-name"
                       type="text"
                       required
-                      placeholder="e.g. Priya Deshmukh"
+                      placeholder="Your Name *"
                       value={form.name}
                       onChange={(e) => handleChange("name", e.target.value)}
-                      className="w-full rounded-xl bg-obsidian border border-gold/30 focus:border-gold-light focus:outline-none px-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory/35"
+                      className={inputClass}
                     />
                     {errors.name && (
-                      <p className="mt-1 text-xs text-magenta-soft">
+                      <p className="mt-1 text-[11px] text-magenta-soft">
                         {errors.name}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="lead-phone"
-                      className="block text-xs font-medium text-ivory/85 mb-1.5"
-                    >
-                      Phone / WhatsApp Number *
+                    <label htmlFor="lead-phone" className="sr-only">
+                      Phone or WhatsApp Number
                     </label>
                     <input
                       id="lead-phone"
                       type="tel"
                       inputMode="numeric"
                       required
-                      placeholder="10-digit mobile number"
+                      placeholder="WhatsApp / Mobile Number *"
                       value={form.phone}
                       onChange={(e) => handleChange("phone", e.target.value)}
-                      className="w-full rounded-xl bg-obsidian border border-gold/30 focus:border-gold-light focus:outline-none px-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory/35"
+                      className={inputClass}
                     />
                     {errors.phone && (
-                      <p className="mt-1 text-xs text-magenta-soft">
+                      <p className="mt-1 text-[11px] text-magenta-soft">
                         {errors.phone}
                       </p>
                     )}
                   </div>
                 </div>
 
-                {/* Service Dropdown + Preferred Date */}
-                <div className="grid sm:grid-cols-2 gap-4">
+                {/* Service + Date */}
+                <div className="grid sm:grid-cols-2 gap-3">
                   <div>
                     <label
                       htmlFor="lead-service"
-                      className="block text-xs font-medium text-ivory/85 mb-1.5"
+                      className="block text-[11px] text-ivory/55 mb-1"
                     >
-                      Service Needed
+                      Service
                     </label>
                     <select
                       id="lead-service"
                       value={activeService}
                       onChange={(e) => onServiceChange?.(e.target.value)}
-                      className="w-full rounded-xl bg-obsidian border border-gold/30 focus:border-gold-light focus:outline-none px-3.5 py-2.5 text-sm text-ivory"
+                      className={inputClass}
                     >
                       {FORM_SERVICE_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -257,53 +245,38 @@ export function LeadFormSection({
                   <div>
                     <label
                       htmlFor="lead-date"
-                      className="block text-xs font-medium text-ivory/85 mb-1.5"
+                      className="block text-[11px] text-ivory/55 mb-1"
                     >
                       Preferred Date
                     </label>
-                    <div className="relative">
-                      <Calendar
-                        className="w-4 h-4 text-gold/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                        aria-hidden="true"
-                      />
-                      <input
-                        id="lead-date"
-                        type="date"
-                        min={TODAY_ISO}
-                        value={form.date}
-                        onChange={(e) => handleChange("date", e.target.value)}
-                        className="w-full rounded-xl bg-obsidian border border-gold/30 focus:border-gold-light focus:outline-none pl-9 pr-3.5 py-2.5 text-sm text-ivory [color-scheme:dark]"
-                      />
-                    </div>
+                    <input
+                      id="lead-date"
+                      type="date"
+                      min={TODAY_ISO}
+                      value={form.date}
+                      onChange={(e) => handleChange("date", e.target.value)}
+                      className={`${inputClass} [color-scheme:dark]`}
+                    />
                   </div>
                 </div>
 
-                {/* Conditional Area in Nagpur (only when Home Visit is selected) */}
+                {/* Area in Nagpur (Home Visit only) */}
                 {form.serviceType === "home" && (
                   <div>
-                    <label
-                      htmlFor="lead-area"
-                      className="block text-xs font-medium text-ivory/85 mb-1.5"
-                    >
-                      Area in Nagpur *
+                    <label htmlFor="lead-area" className="sr-only">
+                      Area in Nagpur
                     </label>
-                    <div className="relative">
-                      <MapPin
-                        className="w-4 h-4 text-magenta-soft absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                        aria-hidden="true"
-                      />
-                      <input
-                        id="lead-area"
-                        type="text"
-                        required
-                        placeholder="e.g. Vaishali Nagar, Dharampeth, Manish Nagar, Sadar..."
-                        value={form.area}
-                        onChange={(e) => handleChange("area", e.target.value)}
-                        className="w-full rounded-xl bg-obsidian border border-gold/30 focus:border-gold-light focus:outline-none pl-9 pr-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory/35"
-                      />
-                    </div>
+                    <input
+                      id="lead-area"
+                      type="text"
+                      required
+                      placeholder="Area in Nagpur (e.g. Dharampeth, Manish Nagar) *"
+                      value={form.area}
+                      onChange={(e) => handleChange("area", e.target.value)}
+                      className={inputClass}
+                    />
                     {errors.area && (
-                      <p className="mt-1 text-xs text-magenta-soft">
+                      <p className="mt-1 text-[11px] text-magenta-soft">
                         {errors.area}
                       </p>
                     )}
@@ -312,34 +285,29 @@ export function LeadFormSection({
 
                 {/* Optional Message */}
                 <div>
-                  <label
-                    htmlFor="lead-message"
-                    className="block text-xs font-medium text-ivory/85 mb-1.5"
-                  >
+                  <label htmlFor="lead-message" className="sr-only">
                     Message (Optional)
                   </label>
-                  <textarea
+                  <input
                     id="lead-message"
-                    rows={2}
-                    placeholder="e.g. Need bridal makeup + 2 family guest looks, or keratin consultation"
+                    type="text"
+                    placeholder="Notes (optional — e.g. bridal + family looks)"
                     value={form.message}
                     onChange={(e) => handleChange("message", e.target.value)}
-                    className="w-full rounded-xl bg-obsidian border border-gold/30 focus:border-gold-light focus:outline-none px-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory/35 resize-none"
+                    className={inputClass}
                   />
                 </div>
 
-                {/* Submit Button */}
                 <button
                   type="submit"
-                  className="w-full gold-foil-btn flex items-center justify-center gap-2 py-3.5 px-6 rounded-full text-sm sm:text-base font-bold text-obsidian shadow-lg cursor-pointer"
+                  className="w-full gold-foil-btn flex items-center justify-center gap-2 py-3 px-6 rounded-full text-sm font-semibold text-obsidian cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   Book Now on WhatsApp
                 </button>
 
-                <p className="text-center text-[11px] text-ivory/55">
-                  No spam. Direct WhatsApp chat with {SITE_CONFIG.ownerName} (
-                  {SITE_CONFIG.whatsappDisplay}).
+                <p className="text-center text-[11px] text-ivory/45">
+                  Direct WhatsApp with {SITE_CONFIG.ownerName} ({SITE_CONFIG.whatsappDisplay})
                 </p>
               </form>
             )}

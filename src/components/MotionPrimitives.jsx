@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 export function FadeUp({ children, delay = 0, className = "" }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.4, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.36, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -17,19 +17,17 @@ export function FadeUp({ children, delay = 0, className = "" }) {
 export function SectionHeader({ eyebrow, title, subtitle, align = "center" }) {
   const alignClass = align === "left" ? "text-left" : "text-center mx-auto";
   return (
-    <div className={`max-w-2xl mb-8 md:mb-10 ${alignClass}`}>
+    <div className={`max-w-xl mb-6 sm:mb-9 ${alignClass}`}>
       {eyebrow && (
-        <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-gold-light font-semibold mb-2">
-          <span className="w-5 h-px bg-gradient-to-r from-transparent to-gold" />
+        <span className="block text-[10px] uppercase tracking-[0.28em] text-gold-light/80 font-medium mb-1.5">
           {eyebrow}
-          <span className="w-5 h-px bg-gradient-to-l from-transparent to-gold" />
         </span>
       )}
-      <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-ivory">
+      <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-medium leading-[1.08] text-ivory">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-2.5 text-sm sm:text-base text-ivory/70 leading-relaxed">
+        <p className="mt-2 text-xs sm:text-sm text-ivory/60 leading-relaxed">
           {subtitle}
         </p>
       )}
