@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0b0b0b;
+  --color-charcoal: #131313;
+  --color-surface: #1a181b;
+  --color-magenta: #e6007e;
+  --color-magenta-soft: #ff3b9d;
+  --color-gold: #d4af37;
+  --color-gold-light: #f5d77a;
+  --color-ivory: #f8f5f0;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: #0b0b0b;
+    color: #f8f5f0;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    background-color: #0b0b0b;
+    color: #f8f5f0;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Metallic gold text & shimmer */
+.gold-text {
+  background: linear-gradient(
+    115deg,
+    #c6972c 0%,
+    #f5d77a 32%,
+    #d4af37 52%,
+    #fff0b3 72%,
+    #c6972c 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+
+.gold-foil-btn {
+  background: linear-gradient(
+    120deg,
+    #c89b2b 0%,
+    #f5d77a 42%,
+    #d4af37 65%,
+    #f9e596 100%
+  );
+  background-size: 200% auto;
+  transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.gold-foil-btn:hover {
+  background-position: right center;
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.35);
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.25) 20%,
+    rgba(245, 215, 122, 0.85) 50%,
+    rgba(212, 175, 55, 0.25) 80%,
+    transparent 100%
+  );
+}
+
+/* Hexagon frame clip-path (from brand visiting card motif) */
+.hex-clip {
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(230, 0, 126, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(230, 0, 126, 0);
+  }
+}
+
+.whatsapp-pulse {
+  animation: gentlePulse 2.6s ease-in-out infinite;
+}
+
+@keyframes sparkleFloat {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.1);
+  }
+}
+
+.sparkle-anim {
+  animation: sparkleFloat 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-text,
+  .whatsapp-pulse,
+  .sparkle-anim {
+    animation: none !important;
+  }
+}
