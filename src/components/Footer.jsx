@@ -8,29 +8,30 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.08] bg-charcoal/60 pt-8 pb-20 md:pb-8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-white/[0.08]">
+    <footer className="border-t-2 border-gold/60 pt-10 pb-24 md:pb-10 text-ivory">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-8 border-b-2 border-gold/50">
           <BrandLogo variant="full" />
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          {/* Contact items with thin gold dividers */}
+          <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center divide-y sm:divide-y-0 sm:divide-x divide-gold/50 rounded-2xl border-2 border-gold/50 bg-black/50 w-full lg:w-auto">
             <a
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("whatsapp_click", { source: "footer" })}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs text-ivory/85 hover:border-magenta/50 transition-colors"
+              className="w-full sm:w-auto min-h-[56px] inline-flex items-center gap-2.5 px-5 py-3 text-[18px] sm:text-[20px] font-semibold text-gold-light hover:text-white transition-colors"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-magenta-soft" aria-hidden="true" />
+              <MessageCircle className="w-5 h-5 text-magenta shrink-0" aria-hidden="true" />
               {SITE_CONFIG.whatsappDisplay}
             </a>
 
             <a
               href={`tel:${SITE_CONFIG.callNumber}`}
               onClick={() => trackEvent("call_click", { source: "footer" })}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs text-gold-light hover:border-gold/50 transition-colors"
+              className="w-full sm:w-auto min-h-[56px] inline-flex items-center gap-2.5 px-5 py-3 text-[18px] sm:text-[20px] font-semibold text-gold-light hover:text-white transition-colors"
             >
-              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+              <Phone className="w-5 h-5 shrink-0" aria-hidden="true" />
               {SITE_CONFIG.callDisplay}
             </a>
 
@@ -38,17 +39,17 @@ export function Footer() {
               href={SITE_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs text-ivory/85 hover:border-white/25 transition-colors"
+              className="w-full sm:w-auto min-h-[56px] inline-flex items-center gap-2.5 px-5 py-3 text-[18px] sm:text-[20px] font-semibold text-gold-light hover:text-white transition-colors"
             >
-              <InstagramIcon className="w-3.5 h-3.5 text-magenta-soft" />
+              <InstagramIcon className="w-5 h-5 text-magenta shrink-0" />
               {SITE_CONFIG.instagramHandle}
             </a>
           </div>
         </div>
 
-        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-ivory/45">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[18px] font-medium text-ivory">
           <p>&copy; {CURRENT_YEAR} {SITE_CONFIG.brandName}. All rights reserved.</p>
-          <p>{SITE_CONFIG.city}, India</p>
+          <p className="text-gold-light">{SITE_CONFIG.city}, India</p>
         </div>
       </div>
     </footer>

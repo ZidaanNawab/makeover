@@ -1,0 +1,34 @@
+[
+  {
+    "id": "nisha-gupta",
+    "name": "Nisha Gupta",
+    "area": "Vaishali Nagar",
+    "service": "Birthday Party Makeup",
+    "rating": 5,
+    "quote": "I booked AM's Makeover for my birthday party and the makeup was flawless. Vishakha understood the look I wanted and it stayed fresh all night. Very polite, on time, and the finish was exactly what I imagined. Highly recommended!"
+  },
+  {
+    "id": "madhuri-satpute",
+    "name": "Madhuri Satpute",
+    "area": "Jaripatka",
+    "service": "Hairstyle & Engagement Party Makeup",
+    "rating": 5,
+    "quote": "From my hairstyle to my engagement makeup, everything was perfect. The team arrived on time and made me feel relaxed. Photos came out stunning and everyone asked who did my makeup. Truly professional work."
+  },
+  {
+    "id": "nisha-kothule",
+    "name": "Nisha Kothule",
+    "area": "Ashok Chowk",
+    "service": "Hair Spa",
+    "rating": 5,
+    "quote": "My hair feels so soft and shiny after the hair spa. The products were good quality and the service was very hygienic. I felt properly pampered and the price was fair. Will definitely come back."
+  },
+  {
+    "id": "tina-patil",
+    "name": "Tina Patil",
+    "area": "Automotive Square",
+    "service": "Hair Straightening",
+    "rating": 5,
+    "quote": "Got my hair straightened here and the result is smooth, silky and natural looking. They explained the process and aftercare clearly. Very happy with the quality and the finish."
+  }
+]

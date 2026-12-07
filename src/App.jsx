@@ -1,12 +1,12 @@
 import { MotionConfig } from "framer-motion";
 import { useRef, useState } from "react";
-import { ClassesSection } from "./components/ClassesSection";
 import { Footer } from "./components/Footer";
 import { GallerySection } from "./components/GallerySection";
 import { HeroSection } from "./components/HeroSection";
 import { HowItWorksSection } from "./components/HowItWorksSection";
 import { LeadFormSection } from "./components/LeadFormSection";
 import { Navbar } from "./components/Navbar";
+import { ReviewsSection } from "./components/ReviewsSection";
 import { ServicesSection } from "./components/ServicesSection";
 import { VisitStudioSection } from "./components/VisitStudioSection";
 
@@ -29,35 +29,37 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-obsidian text-ivory selection:bg-magenta selection:text-white">
+      <div className="min-h-screen bg-black text-ivory selection:bg-magenta selection:text-white">
         <Navbar />
         <main>
-          {/* 1. Hero + Merged 20% OFF Offer Badge + Hexagon Collage */}
+          {/* 1. Hero + 15% First-Time Home Service Offer + Ornate Gold Frame + Hexagon Collage */}
           <HeroSection onRequestCallback={() => scrollToForm()} />
 
-          {/* 2. How It Works (3 Steps) */}
+          {/* 2. How It Works (Ivory background) */}
           <HowItWorksSection />
 
-          {/* 3. Services + Starting From Prices + Extras */}
-          <ServicesSection onSelectService={(srv) => scrollToForm(srv)} />
+          {/* 3. Services (Magenta background, Ivory cards) */}
+          <ServicesSection />
 
-          {/* 4. Classes ("Learn the Art") */}
-          <ClassesSection />
-
-          {/* 5. Gallery + Lightbox + Instagram CTA */}
+          {/* 4. Gallery (Black background, Gold frames) */}
           <GallerySection />
 
-          {/* 6. Lead Booking Form -> WhatsApp + Thank You */}
+          {/* 5. Client Reviews (Blush background, White cards) */}
+          <ReviewsSection />
+
+          {/* 6. Book Slot Form (Black background, Ivory form card) */}
           <LeadFormSection
             selectedService={preselectedService}
             onServiceChange={setPreselectedService}
             nameInputRef={nameInputRef}
           />
-
-          {/* 7. Visit Studio + Maps Embed + Directions */}
-          <VisitStudioSection />
         </main>
-        <Footer />
+
+        {/* 7. Visit Us + Footer (Plum-to-Black vertical gradient) */}
+        <div className="bg-gradient-to-b from-plum to-black">
+          <VisitStudioSection />
+          <Footer />
+        </div>
       </div>
     </MotionConfig>
   );

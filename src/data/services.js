@@ -12,30 +12,29 @@ export const SITE_CONFIG = {
   whatsappBaseUrl: "https://wa.me/917709044084",
   callNumber: "+918010904667",
   callDisplay: "8010904667",
-  instagramHandle: "@ams_makeover_05",
-  instagramUrl: "https://www.instagram.com/ams_makeover_05/",
+  instagramHandle: "@ams__makeover",
+  instagramUrl: "https://www.instagram.com/ams__makeover/",
   studio: {
-    title: "Vaishali Nagar Studio",
+    heading: "AM's Makeover Studio, Vaishali Nagar, Nagpur",
     address:
       "31, NIT Sqr (NIT Chowk), Vaishali Nagar, Opp. Surbhi Classes, Jaiswal Celebration Road, Nagpur - 440017",
-    hours: "Daily 10:00 AM – 8:30 PM · Home Visits by Appointment",
+    hours: "Daily 10:00 AM – 8:30 PM",
     directionsUrl:
       "https://www.google.com/maps/search/?api=1&query=31+NIT+Square+Vaishali+Nagar+Opp+Surbhi+Classes+Jaiswal+Celebration+Road+Nagpur+440017",
     embedUrl:
       "https://maps.google.com/maps?q=31%20NIT%20Square%20Vaishali%20Nagar%20Jaiswal%20Celebration%20Road%20Nagpur%20440017&t=&z=16&ie=UTF8&iwloc=&output=embed",
   },
   offer: {
-    badgeLabel: "Limited Time",
-    headline: "20% OFF · Makeup, Mehandi & Nail Art",
+    headline: "15% OFF for first-time customers on Door-to-Door (Home) Services",
+    finePrint: "Valid on first home-service booking only.",
     whatsappText:
-      "Hi Vishakha! I'd like to claim the 20% OFF offer on Makeup, Mehandi & Nail Art at AM's Makeover.",
+      "Hi Vishakha! I'm a new customer and I'd like to claim the 15% first-time OFF on home service at AM's Makeover.",
   },
   hero: {
     headline: "Salon Luxury.",
     headlineAccent: "At Your Doorstep.",
-    subheadline:
-      "Bridal, hair & spa services at your home in Nagpur or at our Vaishali Nagar studio.",
-    trustLine: "Home Service  ·  Hair | Spa | Bridal  ·  Nagpur",
+    subheadline: "Bridal, hair & spa services at your home in Nagpur.",
+    trustLine: "Home Service · Hair | Spa | Bridal · Nagpur",
     primaryCta: "Book on WhatsApp",
     secondaryCta: "Free Call Back",
   },
@@ -50,20 +49,17 @@ export const HOW_IT_WORKS_STEPS = [
   {
     step: "01",
     title: "Choose Service",
-    description: "Hair, Spa, Bridal, Mehandi or Nail Art",
-    iconName: "Sparkles",
+    description: "Hair, Spa, Bridal, Beauty, Mehandi or Nail Art",
   },
   {
     step: "02",
-    title: "Home or Studio",
-    description: "Doorstep in Nagpur or Vaishali Nagar",
-    iconName: "MapPin",
+    title: "Book Your Slot",
+    description: "We come to your doorstep in Nagpur",
   },
   {
     step: "03",
     title: "Get Glammed",
     description: "Salon finish by Vishakha & team",
-    iconName: "Crown",
   },
 ];
 
@@ -72,8 +68,8 @@ export const SERVICE_CATEGORIES = [
     id: "hair",
     title: "Hair",
     subtitle: "Styling & Treatments",
-    iconName: "Scissors",
-    badge: "Home & Studio",
+    badge: "Doorstep Care",
+    accent: "gold",
     services: [
       "Cut & Styling",
       "Colour & Highlights",
@@ -82,90 +78,56 @@ export const SERVICE_CATEGORIES = [
       "Smoothening & Straightening",
       "Temp. Straightening",
     ],
-    startingPrices: [
-      { name: "Temp. Straightening", price: "₹100" },
-      { name: "Highlight Colour", price: "₹200" },
-      { name: "Smoothening / Keratin", price: "₹3,000" },
-    ],
     whatsappMessage:
-      "Hi Vishakha! I'd like a quote for Hair services at AM's Makeover.",
+      "Hi Vishakha! I'd like to book Hair services with AM's Makeover.",
   },
   {
     id: "spa",
     title: "Spa",
-    subtitle: "Skin, Hands & Care",
-    iconName: "Flower2",
+    subtitle: "Hands, Feet & Cleanup",
     badge: "Hygienic Care",
-    services: [
-      "Manicure & Pedicure",
-      "Polish & Foot Facial",
-      "Facial & Cleanup",
-      "Hand Wax & Underarms",
-      "Threading / Shaping",
-      "Massage",
-    ],
-    startingPrices: [
-      { name: "Cleanup", price: "₹150" },
-      { name: "Hand Wax / Massage", price: "₹150" },
-      { name: "Manicure / Pedicure", price: "₹200" },
-      { name: "Foot Facial", price: "₹200" },
-      { name: "Underarms", price: "₹250" },
-    ],
+    accent: "gold",
+    services: ["Manicure", "Pedicure", "Polish", "Foot Facial", "Cleanup"],
     whatsappMessage:
-      "Hi Vishakha! I'd like to book Spa / Facial / Waxing / Mani-Pedi services.",
+      "Hi Vishakha! I'd like to book Spa services with AM's Makeover.",
   },
   {
     id: "bridal",
     title: "Bridal",
     subtitle: "Brides & Family Glam",
-    iconName: "Crown",
-    badge: "20% OFF",
-    featured: true,
+    badge: "Signature Bridal",
+    accent: "magenta",
     services: [
       "Bridal Makeup",
       "Bridal Mehandi",
       "Bridal Hair Styling",
-      "Bridal Packages",
+      "Mehndi Ceremony Makeup",
+      "Sangeet Night Makeup",
       "Family & Guest Glam",
     ],
-    startingPrices: [
-      { name: "Makeup & Mehandi", price: "20% OFF" },
-      { name: "Family & Guest Glam", price: "Custom" },
-      { name: "Bridal Packages", price: "On Request" },
-    ],
     whatsappMessage:
-      "Hi Vishakha! I'm enquiring about Bridal Makeup / Mehandi / Family & Guest Glam packages.",
+      "Hi Vishakha! I'm enquiring about Bridal & Family Glam makeup with AM's Makeover.",
+  },
+  {
+    id: "beauty",
+    title: "Beauty",
+    subtitle: "Glow & Essential Care",
+    badge: "Glow Care",
+    accent: "rose",
+    services: ["Facial", "Waxing", "Head Massage", "Threading"],
+    whatsappMessage:
+      "Hi Vishakha! I'd like to book Beauty services (Facial / Waxing / Head Massage / Threading) with AM's Makeover.",
   },
 ];
 
-export const EXTRA_SERVICES = [
-  { name: "Nail Art", note: "20% OFF" },
-  { name: "Ear Lobing (Ear Piercing)", note: null },
-  { name: "Mole / Wart Remover", note: null },
+export const SPECIAL_SERVICES = [
+  "Nail Art",
+  "Ear Lobing (Ear Piercing)",
+  "Mole / Wart Remover",
+  "Massage Remover",
 ];
 
-export const PRICE_DISCLAIMER =
-  "Final price depends on service & location. Message us for a quote.";
-
-export const CLASSES_DATA = {
-  eyebrow: "Learn the Art",
-  title: "Skill & Creative Classes",
-  tracks: [
-    {
-      title: "Makeup, Mehandi & Nail Art",
-      description: "Hands-on training for aspiring artists.",
-      tag: "Pro Course",
-    },
-    {
-      title: "Summer Drawing & Art",
-      description: "Creative vacation batches for kids.",
-      tag: "For Kids",
-    },
-  ],
-  ctaText: "Enquire on WhatsApp",
-  whatsappMessage:
-    "Hi Vishakha! I'd like details about your Makeup / Mehandi / Nail Art or Summer Art classes.",
-};
+export const QUOTE_NOTE = "Message us on WhatsApp for a quote.";
 
 export const GALLERY_ITEMS = [
   {
@@ -210,8 +172,8 @@ export const FORM_SERVICE_OPTIONS = [
   "Bridal",
   "Hair",
   "Spa",
+  "Beauty",
   "Mehandi",
   "Nail Art",
-  "Classes",
   "Other",
 ];

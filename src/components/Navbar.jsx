@@ -13,13 +13,13 @@ export function BrandLogo({ variant = "header" }) {
         <img
           src="/logo.jpg"
           alt={`${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`}
-          width={128}
-          height={128}
+          width={140}
+          height={140}
           loading="lazy"
           decoding="async"
-          className="h-20 sm:h-24 w-auto object-contain mix-blend-lighten"
+          className="h-24 sm:h-28 w-auto object-contain mix-blend-lighten"
         />
-        <span className="mt-1 text-[10px] tracking-[0.28em] text-gold-light/75 font-medium">
+        <span className="mt-1.5 text-[18px] tracking-[0.14em] text-gold-light font-semibold">
           {SITE_CONFIG.tagline}
         </span>
       </a>
@@ -29,7 +29,7 @@ export function BrandLogo({ variant = "header" }) {
   return (
     <a
       href="#hero"
-      className="inline-flex items-center gap-2.5 group focus:outline-none"
+      className="inline-flex items-center gap-2.5 group focus:outline-none min-w-0"
       aria-label={`${SITE_CONFIG.brandName} Home`}
     >
       <img
@@ -39,17 +39,12 @@ export function BrandLogo({ variant = "header" }) {
         height={35}
         decoding="async"
         aria-hidden="true"
-        className="h-8 sm:h-9 w-auto object-contain mix-blend-lighten shrink-0"
+        className="h-9 sm:h-11 w-auto object-contain mix-blend-lighten shrink-0"
       />
 
-      <div className="leading-none">
-        <span className="block font-serif text-xl sm:text-2xl font-medium tracking-tight text-ivory">
-          {SITE_CONFIG.brandName}
-        </span>
-        <span className="hidden sm:block text-[9px] tracking-[0.28em] text-gold-light/75 mt-0.5 font-medium">
-          {SITE_CONFIG.tagline}
-        </span>
-      </div>
+      <span className="font-serif text-[20px] sm:text-[26px] font-bold tracking-tight gold-text truncate">
+        {SITE_CONFIG.brandName}
+      </span>
     </a>
   );
 }
@@ -57,41 +52,41 @@ export function BrandLogo({ variant = "header" }) {
 export function Navbar() {
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/85 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+      {/* Black header with thin gold bottom line */}
+      <header className="sticky top-0 z-40 border-b-2 border-gold bg-black/95 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-[76px] py-2.5 flex items-center justify-between gap-3">
           <BrandLogo />
 
-          <nav className="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.18em] text-ivory/70 font-medium">
-            <a href="#services" className="hover:text-gold-light transition-colors">
+          {/* Gold nav links (18px+ semibold) */}
+          <nav className="hidden lg:flex items-center gap-8 text-[18px] font-semibold text-gold-light">
+            <a href="#services" className="hover:text-white transition-colors">
               Services
             </a>
-            <a href="#classes" className="hover:text-gold-light transition-colors">
-              Classes
-            </a>
-            <a href="#gallery" className="hover:text-gold-light transition-colors">
+            <a href="#gallery" className="hover:text-white transition-colors">
               Gallery
             </a>
-            <a href="#studio" className="hover:text-gold-light transition-colors">
-              Studio
+            <a href="#reviews" className="hover:text-white transition-colors">
+              Reviews
             </a>
           </nav>
 
+          {/* Magenta Book Now button */}
           <a
             href="#book-now"
-            className="gold-foil-btn inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold tracking-wide text-obsidian"
+            className="inline-flex items-center justify-center min-h-[56px] px-4 sm:px-7 rounded-full bg-magenta hover:bg-plum text-white text-[18px] sm:text-[20px] font-bold whitespace-nowrap transition-colors shrink-0"
           >
             Book Now
           </a>
         </div>
       </header>
 
-      {/* Sleek Mobile Sticky Bottom Bar */}
+      {/* Mobile Sticky Bottom Bar (56px+ tap targets) */}
       <div
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-obsidian/92 backdrop-blur-lg px-3 py-2"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t-2 border-gold bg-black/95 backdrop-blur-lg px-3 py-2.5 shadow-[0_-8px_28px_rgba(0,0,0,0.85)]"
         role="region"
         aria-label="Quick contact actions"
       >
-        <div className="grid grid-cols-2 gap-2 max-w-md mx-auto">
+        <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
           <a
             href={buildWhatsAppUrl()}
             target="_blank"
@@ -99,9 +94,9 @@ export function Navbar() {
             onClick={() =>
               trackEvent("whatsapp_click", { source: "mobile_sticky_bar" })
             }
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-magenta text-white font-medium text-xs tracking-wide"
+            className="flex items-center justify-center gap-2 min-h-[56px] px-3 rounded-full bg-magenta text-white font-bold text-[18px] sm:text-[20px]"
           >
-            <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
             WhatsApp
           </a>
           <a
@@ -109,24 +104,24 @@ export function Navbar() {
             onClick={() =>
               trackEvent("call_click", { source: "mobile_sticky_bar" })
             }
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full border border-gold/45 bg-charcoal text-gold-light font-medium text-xs tracking-wide"
+            className="flex items-center justify-center gap-2 min-h-[56px] px-3 rounded-full border-2 border-gold bg-black text-gold-light font-bold text-[18px] sm:text-[20px]"
           >
-            <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <Phone className="w-5 h-5 shrink-0" aria-hidden="true" />
             Call Now
           </a>
         </div>
       </div>
 
-      {/* Desktop Floating WhatsApp Button */}
+      {/* Desktop Floating WhatsApp Button (56px+ tap target) */}
       <a
         href={buildWhatsAppUrl()}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackEvent("whatsapp_click", { source: "floating_btn" })}
         aria-label="Chat on WhatsApp with AM's Makeover"
-        className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2 px-4 py-2.5 rounded-full bg-magenta text-white font-medium text-xs tracking-wide shadow-xl whatsapp-pulse hover:bg-magenta-soft transition-colors"
+        className="hidden md:flex fixed bottom-6 right-6 z-40 items-center justify-center gap-2.5 min-h-[56px] px-6 rounded-full bg-magenta text-white font-bold text-[20px] shadow-xl whatsapp-pulse hover:bg-plum transition-colors"
       >
-        <MessageCircle className="w-4 h-4" aria-hidden="true" />
+        <MessageCircle className="w-6 h-6 shrink-0" aria-hidden="true" />
         <span>WhatsApp</span>
       </a>
     </>

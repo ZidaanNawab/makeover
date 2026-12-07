@@ -29,21 +29,25 @@ export function GallerySection() {
   const activeItem = activeIndex !== null ? GALLERY_ITEMS[activeIndex] : null;
 
   return (
-    <section id="gallery" className="py-8 sm:py-12">
-      <div className="gold-divider mb-8 sm:mb-12" />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section
+      id="gallery"
+      className="bg-black text-ivory py-12 sm:py-16 border-t-2 border-b-2 border-gold"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <SectionHeader
           eyebrow="Portfolio"
           title="Recent Looks"
+          tone="dark"
+          titleAccent="gold"
         />
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {GALLERY_ITEMS.map((item, idx) => (
             <FadeUp key={item.id} delay={idx * 0.03}>
               <button
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className="group relative w-full aspect-square rounded-xl overflow-hidden border border-white/10 hover:border-gold/45 bg-charcoal text-left focus:outline-none focus:ring-1 focus:ring-gold cursor-pointer"
+                className="group relative w-full aspect-square rounded-2xl overflow-hidden border-2 border-gold hover:border-gold-light bg-black text-left focus:outline-none focus:ring-2 focus:ring-gold cursor-pointer"
                 aria-label={`View ${item.category} photo`}
               >
                 <img
@@ -55,26 +59,24 @@ export function GallerySection() {
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"
-                />
-                <span className="absolute left-3 bottom-2.5 text-[11px] sm:text-xs font-medium tracking-wide text-ivory/90">
-                  {item.category}
-                </span>
+                <div className="absolute inset-x-0 bottom-0 bg-black/85 border-t border-gold/40 px-4 py-3">
+                  <span className="text-[18px] md:text-[20px] font-semibold text-gold-light block">
+                    {item.category}
+                  </span>
+                </div>
               </button>
             </FadeUp>
           ))}
         </div>
 
-        <div className="mt-6 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <a
             href={SITE_CONFIG.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.03] hover:border-magenta/60 text-xs font-medium text-ivory transition-colors"
+            className="w-full sm:w-auto min-h-[56px] inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full border-2 border-gold bg-black hover:bg-gold/10 text-[20px] font-bold text-gold-light transition-colors"
           >
-            <InstagramIcon className="w-3.5 h-3.5 text-magenta-soft" />
+            <InstagramIcon className="w-5 h-5 text-magenta shrink-0" />
             Follow {SITE_CONFIG.instagramHandle}
           </a>
         </div>
@@ -88,26 +90,26 @@ export function GallerySection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
             aria-label={activeItem.category}
             onClick={() => setActiveIndex(null)}
           >
             <div
-              className="relative max-w-lg w-full rounded-2xl overflow-hidden border border-white/15 bg-charcoal shadow-2xl"
+              className="relative max-w-lg w-full rounded-3xl overflow-hidden border-2 border-gold bg-black shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close lightbox"
-                className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-obsidian/80 border border-white/15 text-ivory flex items-center justify-center hover:bg-obsidian cursor-pointer"
+                className="absolute top-3 right-3 z-10 w-12 h-12 rounded-full bg-black/90 border-2 border-gold text-gold-light flex items-center justify-center hover:bg-plum cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-6 h-6" />
               </button>
 
-              <div className="relative aspect-square bg-obsidian">
+              <div className="relative aspect-square bg-black">
                 <img
                   src={activeItem.src}
                   alt={activeItem.alt}
@@ -122,9 +124,9 @@ export function GallerySection() {
                     )
                   }
                   aria-label="Previous image"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian/75 border border-white/15 text-ivory flex items-center justify-center hover:bg-obsidian cursor-pointer"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/85 border-2 border-gold text-gold-light flex items-center justify-center hover:bg-plum cursor-pointer"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-6 h-6" />
                 </button>
                 <button
                   type="button"
@@ -132,14 +134,14 @@ export function GallerySection() {
                     setActiveIndex((prev) => (prev + 1) % GALLERY_ITEMS.length)
                   }
                   aria-label="Next image"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian/75 border border-white/15 text-ivory flex items-center justify-center hover:bg-obsidian cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/85 border-2 border-gold text-gold-light flex items-center justify-center hover:bg-plum cursor-pointer"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-6 h-6" />
                 </button>
               </div>
 
-              <div className="p-4 flex items-center justify-between gap-3 border-t border-white/10">
-                <p className="font-serif text-lg font-medium text-ivory">
+              <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t-2 border-gold/50">
+                <p className="font-serif text-[26px] font-bold text-gold-light">
                   {activeItem.category}
                 </p>
                 <a
@@ -154,7 +156,7 @@ export function GallerySection() {
                       category: activeItem.category,
                     })
                   }
-                  className="shrink-0 px-4 py-2 rounded-full bg-magenta text-white text-xs font-medium hover:bg-magenta-soft"
+                  className="min-h-[56px] inline-flex items-center justify-center px-6 rounded-full bg-magenta hover:bg-plum text-white text-[20px] font-bold"
                 >
                   Book Look
                 </a>

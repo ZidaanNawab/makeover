@@ -94,125 +94,138 @@ export function LeadFormSection({
     });
   };
 
+  const labelClass = "block text-[18px] font-bold text-black mb-2";
   const inputClass =
-    "w-full rounded-xl bg-obsidian/90 border border-white/12 focus:border-gold/70 focus:outline-none px-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory/35 transition-colors";
+    "w-full min-h-[56px] rounded-xl bg-white border-2 border-gold focus:outline-none focus:ring-2 focus:ring-gold focus:border-plum px-4 py-3 text-[20px] font-medium text-black placeholder:text-black/50 transition-colors";
 
   return (
-    <section id="book-now" className="py-8 sm:py-12">
-      <div className="gold-divider mb-8 sm:mb-12" />
-      <div className="max-w-2xl mx-auto px-4 sm:px-6">
+    <section
+      id="book-now"
+      className="bg-black text-ivory py-12 sm:py-16 border-t-2 border-b-2 border-gold"
+    >
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <SectionHeader
           eyebrow="Appointments"
           title="Book Your Slot"
           subtitle="Instant WhatsApp confirmation with Vishakha."
+          tone="dark"
+          titleAccent="gold"
         />
 
+        <p className="text-center text-[18px] md:text-[20px] leading-[1.6] font-semibold text-gold-light mb-7 -mt-3">
+          {SITE_CONFIG.offer.headline} &mdash;{" "}
+          <span className="text-ivory">{SITE_CONFIG.offer.finePrint}</span>
+        </p>
+
         <FadeUp>
-          <div className="rounded-2xl bg-charcoal/80 border border-white/10 p-5 sm:p-7">
+          <div className="rounded-3xl bg-ivory text-black border-2 border-gold p-5 sm:p-8 shadow-2xl">
             {isSubmitted ? (
               <div className="text-center py-6">
-                <div className="w-12 h-12 mx-auto rounded-full bg-magenta/15 border border-magenta/50 flex items-center justify-center mb-3">
+                <div className="w-16 h-16 mx-auto rounded-full bg-blush border-2 border-magenta flex items-center justify-center mb-4">
                   <CheckCircle2
-                    className="w-6 h-6 text-magenta-soft"
+                    className="w-8 h-8 text-magenta"
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="font-serif text-2xl font-medium text-ivory">
+                <h3 className="font-serif text-[28px] md:text-[32px] font-bold text-plum">
                   Thank you, {form.name.trim()}
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-ivory/65 max-w-sm mx-auto">
+                <p className="mt-2 text-[20px] md:text-[22px] leading-[1.6] font-medium text-black max-w-md mx-auto">
                   Your booking message is ready. Tap below if WhatsApp didn't
                   open automatically.
                 </p>
 
-                <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <a
                     href={submittedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto gold-foil-btn inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-obsidian"
+                    className="w-full sm:w-auto min-h-[56px] inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-magenta hover:bg-plum text-white text-[20px] font-bold transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                     Open WhatsApp
                   </a>
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-full border border-white/15 text-xs font-medium text-ivory/75 hover:text-white cursor-pointer"
+                    className="w-full sm:w-auto min-h-[56px] px-6 py-3 rounded-full border-2 border-plum text-[20px] font-bold text-plum hover:bg-blush cursor-pointer transition-colors"
                   >
                     New Request
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 {/* Home Visit vs Studio Segmented Toggle */}
-                <div className="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-obsidian border border-white/10">
-                  <button
-                    type="button"
-                    onClick={() => handleChange("serviceType", "home")}
-                    className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                      form.serviceType === "home"
-                        ? "bg-magenta text-white"
-                        : "text-ivory/65 hover:text-ivory"
-                    }`}
-                  >
-                    <Home className="w-3.5 h-3.5" aria-hidden="true" />
-                    Home Visit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleChange("serviceType", "studio")}
-                    className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                      form.serviceType === "studio"
-                        ? "bg-magenta text-white"
-                        : "text-ivory/65 hover:text-ivory"
-                    }`}
-                  >
-                    <Store className="w-3.5 h-3.5" aria-hidden="true" />
-                    Visit Studio
-                  </button>
+                <div>
+                  <span className={labelClass}>Service Location</span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl sm:rounded-full bg-white border-2 border-gold">
+                    <button
+                      type="button"
+                      onClick={() => handleChange("serviceType", "home")}
+                      className={`min-h-[56px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl sm:rounded-full text-[20px] font-bold transition-all cursor-pointer ${
+                        form.serviceType === "home"
+                          ? "bg-magenta text-white"
+                          : "text-plum hover:bg-blush"
+                      }`}
+                    >
+                      <Home className="w-5 h-5 shrink-0" aria-hidden="true" />
+                      Home Visit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleChange("serviceType", "studio")}
+                      className={`min-h-[56px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl sm:rounded-full text-[20px] font-bold transition-all cursor-pointer ${
+                        form.serviceType === "studio"
+                          ? "bg-magenta text-white"
+                          : "text-plum hover:bg-blush"
+                      }`}
+                    >
+                      <Store className="w-5 h-5 shrink-0" aria-hidden="true" />
+                      Visit Studio
+                    </button>
+                  </div>
                 </div>
 
                 {/* Name + Phone */}
-                <div className="grid sm:grid-cols-2 gap-3">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="lead-name" className="sr-only">
-                      Your Name
+                    <label htmlFor="lead-name" className={labelClass}>
+                      Your Name *
                     </label>
                     <input
                       ref={nameInputRef}
                       id="lead-name"
                       type="text"
                       required
-                      placeholder="Your Name *"
+                      placeholder="Your Name"
                       value={form.name}
                       onChange={(e) => handleChange("name", e.target.value)}
                       className={inputClass}
                     />
                     {errors.name && (
-                      <p className="mt-1 text-[11px] text-magenta-soft">
+                      <p className="mt-1.5 text-[18px] font-semibold text-plum">
                         {errors.name}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label htmlFor="lead-phone" className="sr-only">
-                      Phone or WhatsApp Number
+                    <label htmlFor="lead-phone" className={labelClass}>
+                      WhatsApp / Mobile Number *
                     </label>
                     <input
                       id="lead-phone"
                       type="tel"
                       inputMode="numeric"
                       required
-                      placeholder="WhatsApp / Mobile Number *"
+                      placeholder="10-digit number"
                       value={form.phone}
                       onChange={(e) => handleChange("phone", e.target.value)}
                       className={inputClass}
                     />
                     {errors.phone && (
-                      <p className="mt-1 text-[11px] text-magenta-soft">
+                      <p className="mt-1.5 text-[18px] font-semibold text-plum">
                         {errors.phone}
                       </p>
                     )}
@@ -220,12 +233,9 @@ export function LeadFormSection({
                 </div>
 
                 {/* Service + Date */}
-                <div className="grid sm:grid-cols-2 gap-3">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label
-                      htmlFor="lead-service"
-                      className="block text-[11px] text-ivory/55 mb-1"
-                    >
+                    <label htmlFor="lead-service" className={labelClass}>
                       Service
                     </label>
                     <select
@@ -243,10 +253,7 @@ export function LeadFormSection({
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="lead-date"
-                      className="block text-[11px] text-ivory/55 mb-1"
-                    >
+                    <label htmlFor="lead-date" className={labelClass}>
                       Preferred Date
                     </label>
                     <input
@@ -255,7 +262,7 @@ export function LeadFormSection({
                       min={TODAY_ISO}
                       value={form.date}
                       onChange={(e) => handleChange("date", e.target.value)}
-                      className={`${inputClass} [color-scheme:dark]`}
+                      className={inputClass}
                     />
                   </div>
                 </div>
@@ -263,20 +270,20 @@ export function LeadFormSection({
                 {/* Area in Nagpur (Home Visit only) */}
                 {form.serviceType === "home" && (
                   <div>
-                    <label htmlFor="lead-area" className="sr-only">
-                      Area in Nagpur
+                    <label htmlFor="lead-area" className={labelClass}>
+                      Area in Nagpur *
                     </label>
                     <input
                       id="lead-area"
                       type="text"
                       required
-                      placeholder="Area in Nagpur (e.g. Dharampeth, Manish Nagar) *"
+                      placeholder="e.g. Dharampeth, Manish Nagar"
                       value={form.area}
                       onChange={(e) => handleChange("area", e.target.value)}
                       className={inputClass}
                     />
                     {errors.area && (
-                      <p className="mt-1 text-[11px] text-magenta-soft">
+                      <p className="mt-1.5 text-[18px] font-semibold text-plum">
                         {errors.area}
                       </p>
                     )}
@@ -285,13 +292,13 @@ export function LeadFormSection({
 
                 {/* Optional Message */}
                 <div>
-                  <label htmlFor="lead-message" className="sr-only">
-                    Message (Optional)
+                  <label htmlFor="lead-message" className={labelClass}>
+                    Notes (Optional)
                   </label>
                   <input
                     id="lead-message"
                     type="text"
-                    placeholder="Notes (optional — e.g. bridal + family looks)"
+                    placeholder="e.g. bridal + family looks"
                     value={form.message}
                     onChange={(e) => handleChange("message", e.target.value)}
                     className={inputClass}
@@ -300,13 +307,13 @@ export function LeadFormSection({
 
                 <button
                   type="submit"
-                  className="w-full gold-foil-btn flex items-center justify-center gap-2 py-3 px-6 rounded-full text-sm font-semibold text-obsidian cursor-pointer"
+                  className="w-full min-h-[56px] flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-full bg-magenta hover:bg-plum text-white text-[20px] font-bold cursor-pointer transition-colors shadow-lg"
                 >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                   Book Now on WhatsApp
                 </button>
 
-                <p className="text-center text-[11px] text-ivory/45">
+                <p className="text-center text-[18px] font-semibold text-plum">
                   Direct WhatsApp with {SITE_CONFIG.ownerName} ({SITE_CONFIG.whatsappDisplay})
                 </p>
               </form>
