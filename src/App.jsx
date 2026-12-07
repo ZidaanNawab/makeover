@@ -9,10 +9,24 @@ import { Navbar } from "./components/Navbar";
 import { ReviewsSection } from "./components/ReviewsSection";
 import { ServicesSection } from "./components/ServicesSection";
 import { VisitStudioSection } from "./components/VisitStudioSection";
+import { QrPage } from "./pages/QrPage";
+
+function isQrRoute() {
+  if (typeof window === "undefined") return false;
+  return window.location.pathname.replace(/\/+$/, "") === "/qr";
+}
 
 export function App() {
   const [preselectedService, setPreselectedService] = useState("Bridal");
   const nameInputRef = useRef(null);
+
+  if (isQrRoute()) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <QrPage />
+      </MotionConfig>
+    );
+  }
 
   const scrollToForm = (serviceName) => {
     if (serviceName) {

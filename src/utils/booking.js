@@ -53,22 +53,55 @@ export function validateIndianPhone(rawPhone) {
 }
 
 /**
+ * Read optional ?src= tracking parameter (e.g. ?src=qr) and persist per session.
+ */
+export function getTrafficSource() {
+  if (typeof window === "undefined") return "direct";
+
+  const param = new URLSearchParams(window.location.search).get("src");
+  if (param) {
+    try {
+      window.sessionStorage.setItem("ams_traffic_src", param);
+    } catch {
+      // Ignore storage errors in private browsing
+    }
+    return param;
+  }
+
+  try {
+    return window.sessionStorage.getItem("ams_traffic_src") || "direct";
+  } catch {
+    return "direct";
+  }
+}
+
+/**
  * Fire conversion events to GA4 (gtag) and Meta Pixel (fbq) if configured.
  */
 export function trackEvent(eventName, params = {}) {
   if (typeof window === "undefined") return;
 
+  const trafficSource = getTrafficSource();
+  const enrichedParams = {
+    ...params,
+    traffic_source: trafficSource,
+  };
+
   if (typeof window.gtag === "function") {
-    window.gtag("event", eventName, params);
+    window.gtag("event", eventName, enrichedParams);
   }
 
   if (typeof window.fbq === "function") {
     if (eventName === "lead_form_submit") {
-      window.fbq("track", "Lead", params);
-    } else if (eventName === "whatsapp_click" || eventName === "call_click") {
-      window.fbq("track", "Contact", { action: eventName, ...params });
+      window.fbq("track", "Lead", enrichedParams);
+    } else if (
+      eventName === "whatsapp_click" ||
+      eventName === "call_click" ||
+      eventName === "qr_whatsapp"
+    ) {
+      window.fbq("track", "Contact", { action: eventName, ...enrichedParams });
     } else {
-      window.fbq("trackCustom", eventName, params);
+      window.fbq("trackCustom", eventName, enrichedParams);
     }
   }
 }
@@ -88,6 +121,7 @@ export async function submitLeadWebhook(leadPayload) {
       body: JSON.stringify({
         ...leadPayload,
         source: "ams-makeover-landing",
+        trafficSource: getTrafficSource(),
         submittedAt: new Date().toISOString(),
       }),
     });

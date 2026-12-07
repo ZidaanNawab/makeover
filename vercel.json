@@ -1,4 +1,14 @@
 {
+  "rewrites": [
+    {
+      "source": "/qr",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/((?!assets/|gallery/|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/gallery/(.*)",

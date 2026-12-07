@@ -1,4 +1,4 @@
-import { MessageCircle, Phone } from "lucide-react";
+import { MessageCircle, Phone, QrCode } from "lucide-react";
 import { SITE_CONFIG } from "../data/services";
 import { buildWhatsAppUrl, trackEvent } from "../utils/booking";
 import { InstagramIcon } from "./Icons";
@@ -43,6 +43,14 @@ export function Footer() {
             >
               <InstagramIcon className="w-5 h-5 text-magenta shrink-0" />
               {SITE_CONFIG.instagramHandle}
+            </a>
+
+            <a
+              href="/qr"
+              className="w-full sm:w-auto min-h-[56px] inline-flex items-center gap-2.5 px-5 py-3 text-[18px] sm:text-[20px] font-semibold text-gold-light hover:text-white transition-colors"
+            >
+              <QrCode className="w-5 h-5 text-gold shrink-0" aria-hidden="true" />
+              Scan &amp; Connect
             </a>
           </div>
         </div>
