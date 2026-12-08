@@ -49,7 +49,7 @@ export function SectionHeader({
     <div className={`max-w-3xl mb-8 md:mb-10 ${alignClass}`}>
       {eyebrow && (
         <span
-          className={`block text-[18px] uppercase tracking-[0.16em] font-semibold mb-2 ${eyebrowColor}`}
+          className={`block font-display text-[18px] uppercase tracking-[0.16em] font-bold mb-2 ${eyebrowColor}`}
         >
           {eyebrow}
         </span>

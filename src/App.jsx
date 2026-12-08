@@ -1,6 +1,7 @@
 import { MotionConfig } from "framer-motion";
 import { useRef, useState } from "react";
 import { Footer } from "./components/Footer";
+import { FounderSection } from "./components/FounderSection";
 import { GallerySection } from "./components/GallerySection";
 import { HeroSection } from "./components/HeroSection";
 import { HowItWorksSection } from "./components/HowItWorksSection";
@@ -61,7 +62,10 @@ export function App() {
           {/* 5. Client Reviews (Blush background, White cards) */}
           <ReviewsSection />
 
-          {/* 6. Book Slot Form (Black background, Ivory form card) */}
+          {/* 6. Founder Section (Plum background, Ivory card) */}
+          <FounderSection />
+
+          {/* 7. Book Slot Form (Black background, Ivory form card) */}
           <LeadFormSection
             selectedService={preselectedService}
             onServiceChange={setPreselectedService}

@@ -112,7 +112,7 @@ export function ServicesSection() {
         <FadeUp delay={0.08}>
           <div className="mt-10 pt-2">
             <div className="gold-divider mb-7" />
-            <p className="text-center text-[20px] md:text-[22px] uppercase tracking-[0.18em] text-white font-bold mb-5">
+            <p className="font-display text-center text-[20px] md:text-[22px] uppercase tracking-[0.18em] text-white font-bold mb-5">
               SPECIAL SERVICES
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-3">

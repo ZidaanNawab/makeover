@@ -17,9 +17,9 @@ export function BrandLogo({ variant = "header" }) {
           height={140}
           loading="lazy"
           decoding="async"
-          className="h-24 sm:h-28 w-auto object-contain mix-blend-lighten"
+          className="h-28 sm:h-32 w-28 sm:w-32 rounded-full object-cover shadow-[0_0_24px_rgba(212,175,55,0.28)]"
         />
-        <span className="mt-1.5 text-[18px] tracking-[0.14em] text-gold-light font-semibold">
+        <span className="mt-2 font-display text-[18px] tracking-[0.14em] text-gold-light font-bold">
           {SITE_CONFIG.tagline}
         </span>
       </a>
@@ -35,14 +35,14 @@ export function BrandLogo({ variant = "header" }) {
       <img
         src="/logo-mark.jpg"
         alt=""
-        width={56}
-        height={35}
+        width={48}
+        height={48}
         decoding="async"
         aria-hidden="true"
-        className="h-9 sm:h-11 w-auto object-contain mix-blend-lighten shrink-0"
+        className="h-11 w-11 sm:h-12 sm:w-12 rounded-full object-cover shrink-0 shadow-[0_0_16px_rgba(212,175,55,0.25)]"
       />
 
-      <span className="font-serif text-[20px] sm:text-[26px] font-bold tracking-tight gold-text truncate">
+      <span className="font-display text-[18px] sm:text-[24px] font-bold tracking-wide gold-text truncate uppercase">
         {SITE_CONFIG.brandName}
       </span>
     </a>

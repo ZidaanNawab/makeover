@@ -26,7 +26,7 @@ export const SITE_CONFIG = {
   },
   offer: {
     headline: "15% OFF for first-time customers on Door-to-Door (Home) Services",
-    finePrint: "Valid on first home-service booking only.",
+    finePrint: "First home-service booking only.",
     whatsappText:
       "Hi Vishakha! I'm a new customer and I'd like to claim the 15% first-time OFF on home service at AM's Makeover.",
   },
@@ -124,27 +124,36 @@ export const SPECIAL_SERVICES = [
   "Nail Art",
   "Ear Lobing (Ear Piercing)",
   "Mole / Wart Remover",
-  "Massage Remover",
 ];
 
 export const QUOTE_NOTE = "Message us on WhatsApp for a quote.";
 
+export const FOUNDER_DATA = {
+  eyebrow: "Meet The Founder",
+  name: "Vishakha Vaidya",
+  role: "Founder & Makeup Artist",
+  imageSrc: "/founder-vishakha.jpg",
+  imageAlt: "Vishakha Vaidya — Founder & Makeup Artist at AM's Makeover Nagpur",
+  quote:
+    "Hi, I am Vishakha Makeup Artist running AM's Makeover with 6yrs experience. I have a vision to provide the best, luxurious beauty services to your convenient place.",
+};
+
 export const GALLERY_ITEMS = [
   {
     id: "bridal-glam",
-    src: "/gallery/bridal-makeup.jpg",
+    src: "/gallery/gallery-bridal.jpg",
     alt: "Bridal makeup look by AM's Makeover Nagpur",
     category: "Bridal Makeup",
   },
   {
     id: "bridal-mehandi",
-    src: "/gallery/bridal-mehandi.jpg",
+    src: "/gallery/gallery-mehandi.jpg",
     alt: "Bridal mehandi design by AM's Makeover",
     category: "Mehandi",
   },
   {
     id: "hair-keratin",
-    src: "/gallery/hair-styling.jpg",
+    src: "/gallery/gallery-hair.jpg",
     alt: "Keratin hair styling at AM's Makeover Nagpur",
     category: "Hair & Keratin",
   },

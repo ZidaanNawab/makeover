@@ -126,7 +126,7 @@ export function HeroSection({ onRequestCallback }) {
               {/* H1: 44px mobile / 72px desktop */}
               <h1 className="font-serif text-[44px] md:text-[72px] font-bold leading-[1.08] text-white">
                 {SITE_CONFIG.hero.headline}
-                <span className="block italic gold-text mt-1">
+                <span className="block gold-text mt-1">
                   {SITE_CONFIG.hero.headlineAccent}
                 </span>
               </h1>

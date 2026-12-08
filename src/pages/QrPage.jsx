@@ -75,22 +75,22 @@ export function QrPage() {
               aria-hidden="true"
               className="absolute bottom-1 -left-3 w-4 h-4 text-gold sparkle-anim"
             />
-            <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 border-gold bg-black p-1 shadow-[0_0_30px_rgba(212,175,55,0.28)] overflow-hidden">
+            <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-black shadow-[0_0_32px_rgba(212,175,55,0.35)] overflow-hidden">
               <img
                 src={QR_PAGE_DATA.logoSrc}
                 alt={QR_PAGE_DATA.logoAlt}
-                width={128}
-                height={128}
+                width={144}
+                height={144}
                 decoding="async"
                 className="w-full h-full object-cover rounded-full"
               />
             </div>
           </div>
 
-          <h1 className="mt-4 font-serif text-[34px] sm:text-[40px] font-bold leading-tight gold-text">
+          <h1 className="mt-4 font-display text-[32px] sm:text-[38px] font-bold leading-tight gold-text uppercase">
             {QR_PAGE_DATA.title}
           </h1>
-          <p className="mt-1 text-[18px] font-semibold tracking-[0.18em] text-gold-light">
+          <p className="mt-1 font-display text-[18px] font-bold tracking-[0.16em] text-gold-light">
             {QR_PAGE_DATA.tagline}
           </p>
           <p className="mt-1.5 text-[18px] font-medium text-ivory leading-snug">
