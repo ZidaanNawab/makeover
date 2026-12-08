@@ -175,9 +175,11 @@ export function QrPage() {
         <p className="text-[18px] font-medium text-ivory">
           {QR_PAGE_DATA.copyright}
         </p>
-        <p className="text-[18px] font-medium text-ivory/80">
-          {QR_PAGE_DATA.credit}
-        </p>
+        {QR_PAGE_DATA.credit && (
+          <p className="text-[18px] font-medium text-ivory/80">
+            {QR_PAGE_DATA.credit}
+          </p>
+        )}
       </footer>
     </div>
   );

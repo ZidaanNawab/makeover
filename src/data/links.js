@@ -14,7 +14,7 @@ export const QR_PAGE_DATA = {
   offerUrl:
     "https://wa.me/917709044084?text=Hi%20Vishakha!%20I%27m%20a%20new%20customer%20and%20I%27d%20like%20to%20claim%20the%2015%25%20first-time%20OFF%20on%20home%20service%20at%20AM%27s%20Makeover.",
   copyright: "© 2026 AM's Makeover",
-  credit: "Website by Crve Media",
+  credit: "",
   links: [
     {
       id: "google-review",
